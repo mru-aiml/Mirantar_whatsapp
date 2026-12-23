@@ -1,8 +1,7 @@
 import { businessConfig } from '../config/businessConfig.js';
-import { getBookingAdvance, formatINR } from './pricing.js';
 
 /*
- * WhatsApp helpers — the ONLY place a wa.me link is constructed.
+ * WhatsApp helpers - the ONLY place a wa.me link is constructed.
  * Number source of truth: businessConfig.whatsapp.
  */
 
@@ -47,59 +46,29 @@ export function whatsappLink(message) {
 
 /** Generic enquiry text for floating / "Ask on WhatsApp" buttons. */
 export function generalEnquiry() {
-  return `🙏 *Mirantar Enquiry*\n\n${businessConfig.whatsappMessage}\n\nThank you.\n\n${businessConfig.name}\n${businessConfig.tagline}`;
+  return `\uD83D\uDE4F *Mirantar Enquiry*\n\n${businessConfig.whatsappMessage}\n\nThank you.\n\n${businessConfig.name}\n${businessConfig.tagline}`;
 }
 
-/** One-line acknowledgement of the booking-advance requirement. */
-export function bookingAdvanceAcknowledgement() {
-  return `I understand that a ${formatINR(getBookingAdvance())} booking advance is required to reserve the vehicle, and that it will be adjusted against the final trip fare.`;
-}
-
-export function buildBookingMessage({ name, mobile, tour, date, passengers, pickup, price, distanceInfo, remainingFare, message, offerCode, regularPrice, discountedPrice, bookingAdvance }) {
+export function buildBookingMessage({ name, mobile, tour, date, passengers, pickup, distanceInfo, message }) {
   const lines = [
-    '🙏 *Mirantar Tour Booking Enquiry*',
+    '\uD83D\uDE4F *Mirantar Tour Booking Enquiry*',
     '',
-    `*Name:* ${name}`,
-    `*Mobile:* ${mobile}`,
+    `*Name:* ${name || '-'}`,
+    `*Mobile:* ${mobile || '-'}`,
     `*Tour:* ${tour}`,
-    `*Travel Date:* ${date}`,
-    `*Passengers:* ${passengers}`,
-    `*Pickup Location:* ${pickup}`,
-    '',
-    `*Package Price:* ${price}`,
+    `*Travel Date:* ${date || '-'}`,
+    `*Passengers:* ${passengers || '-'}`,
+    `*Pickup Location:* ${pickup || '-'}`,
   ];
   if (distanceInfo) {
     lines.push(`*Distance:* ${distanceInfo}`);
-  }
-  if (offerCode) {
-    lines.push('');
-    lines.push('*Festive Offer Enquiry*');
-    lines.push(`*Offer code:* ${offerCode}`);
-    if (regularPrice !== null && regularPrice !== undefined) {
-      lines.push(`*Regular package fare:* ${formatINR(regularPrice)}`);
-    }
-    if (discountedPrice !== null && discountedPrice !== undefined) {
-      lines.push(`*Festive discount:* ${formatINR(500)}`);
-      lines.push(`*Discounted package fare:* ${formatINR(discountedPrice)}`);
-    }
-    if (bookingAdvance !== null && bookingAdvance !== undefined) {
-      lines.push(`*Booking advance:* ${formatINR(bookingAdvance)}`);
-    }
-    if (discountedPrice !== null && discountedPrice !== undefined && bookingAdvance !== null && bookingAdvance !== undefined) {
-      lines.push(`*Remaining package balance after advance:* ${formatINR(Math.max(0, discountedPrice - bookingAdvance))}`);
-    }
-  }
-  if (remainingFare) {
-    lines.push(`*Remaining After Advance:* ${remainingFare}`);
   }
   lines.push('');
   if (message && message.trim()) {
     lines.push('*Additional Message:*', message.trim(), '');
   }
   lines.push(
-    bookingAdvanceAcknowledgement(),
-    '',
-    'Please confirm availability and booking details.',
+    'Please confirm availability and share a personalized quotation for this journey.',
     '',
     'Thank you.',
     '',
@@ -111,7 +80,7 @@ export function buildBookingMessage({ name, mobile, tour, date, passengers, pick
 
 export function buildCustomTripMessage({ name, phone, destination, date, passengers, pickup, duration, requirements }) {
   const lines = [
-    '🙏 *Mirantar Custom Trip Enquiry*',
+    '\uD83D\uDE4F *Mirantar Custom Trip Enquiry*',
     '',
     `*Name:* ${name}`,
     `*Mobile:* ${phone}`,
@@ -125,17 +94,16 @@ export function buildCustomTripMessage({ name, phone, destination, date, passeng
   if (requirements && requirements.trim()) {
     lines.push('*Additional Requirements:*', requirements.trim(), '');
   }
-  lines.push(bookingAdvanceAcknowledgement(), '', 'Please share a quotation and confirm availability.', '', 'Thank you.', '', businessConfig.name, businessConfig.tagline);
+  lines.push('Please share a personalized quotation and confirm availability.', '', 'Thank you.', '', businessConfig.name, businessConfig.tagline);
   return lines.join('\n');
 }
 
 /**
  * Build the WhatsApp message for a Join Us / partnership application.
- * No email, salary, vacancy count or partnership terms are mentioned.
  */
 export function buildJoinUsMessage({ name, mobile, email, city, opportunity, experience, message }) {
   const lines = [
-    '🤝 *Mirantar — Join Us Enquiry*',
+    '\uD83E\uDD1D *Mirantar \u2014 Join Us Enquiry*',
     '',
     `*Name:* ${name}`,
     `*Mobile:* ${mobile}`,
@@ -165,13 +133,11 @@ export function buildJoinUsMessage({ name, mobile, email, city, opportunity, exp
 
 /**
  * Build the WhatsApp message for a customer review submission.
- * The owner reviews this in WhatsApp and decides whether to add it
- * to src/data/reviews.js after verifying the trip.
  */
 export function buildReviewMessage({ name, rating, route, travelDate, review }) {
-  const stars = '⭐'.repeat(Number(rating) || 0);
+  const stars = '\u2B50'.repeat(Number(rating) || 0);
   const lines = [
-    '✍️ *Mirantar — Customer Review Submission*',
+    '\u270D\uFE0F *Mirantar \u2014 Customer Review Submission*',
     '',
     `*Name:* ${name}`,
     `*Rating:* ${stars} (${rating}/5)`,

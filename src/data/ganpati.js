@@ -1,20 +1,19 @@
 import { ganpatiPackages, GANPATI_INCLUDED, GANPATI_EXCLUDED } from './ganpatiPackages.js';
-import { getPackagePricing, formatINR, distancePolicyText } from '../utils/pricing.js';
+import { getPackagePricing, distancePolicyText } from '../utils/pricing.js';
 
 /*
  * Backwards-compatible Ganpati package list.
  * Source data: src/data/ganpatiPackages.js
- * Prices: resolved from src/config/pricingConfig.js (no hard-coded fares).
+ * Included distance: resolved from src/config/pricingConfig.js via
+ * `pricingKey`. No fares are stored in the frontend.
  */
 export const GANPATI_PACKAGES = ganpatiPackages.map((p) => {
-  const pricing = getPackagePricing(p.regularPriceKey);
+  const pricing = getPackagePricing(p.pricingKey);
   return {
     slug: p.slug,
     name: p.name,
     temples: p.temples.join(' + '),
-    regularPrice: pricing.regularPrice,
     includedKm: pricing.includedKm,
-    extraKmRate: pricing.extraKmRate,
     enabled: pricing.enabled,
     capacity: `Up to ${p.maxPassengers} passengers`,
     tag: p.tag,
@@ -22,7 +21,7 @@ export const GANPATI_PACKAGES = ganpatiPackages.map((p) => {
   };
 }).filter((p) => p.enabled);
 
-export { GANPATI_INCLUDED, GANPATI_EXCLUDED, formatINR, distancePolicyText };
+export { GANPATI_INCLUDED, GANPATI_EXCLUDED, distancePolicyText };
 
 export function getGanpatiBySlug(slug) {
   return GANPATI_PACKAGES.find((p) => p.slug === slug);

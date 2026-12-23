@@ -1,8 +1,8 @@
 import { IMAGES, tourImages, tourImageAlts } from './images.js';
 import { getTourPricing } from '../utils/pricing.js';
 
-// Fixed prices resolve from pricingConfig.tours (PER VEHICLE).
-// Tours without a config entry keep price: null => "Get a Quote".
+// Included-distance settings resolve from pricingConfig.tours via
+// TOUR_DISTANCE_KEYS below (no fares are stored in the frontend).
 export const TOURS = [
   {
     slug: 'bhimashankar-yatra',
@@ -10,8 +10,6 @@ export const TOURS = [
     category: 'Religious & Spiritual',
     duration: 'One Day',
     route: 'Pune → Bhimashankar → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.bhimashankar,
     short: 'A private one-day pilgrimage journey from Pune to Bhimashankar in a comfortable Ertiga with a professional driver.',
     description:
@@ -28,8 +26,6 @@ export const TOURS = [
     category: 'Hill Stations & Nature',
     duration: 'One Day',
     route: 'Pune → Lonavala → Khandala → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.lonavala,
     short: 'Lush valleys, waterfalls and sunset points — a relaxed private day trip from Pune.',
     description: 'A relaxed private escape to the twin hill stations of Lonavala and Khandala. Tiger Point, Bhushi Dam viewpoints, Karla caves and lakeside cafés — done at your pace with a private driver.',
@@ -45,8 +41,6 @@ export const TOURS = [
     category: 'Hill Stations & Nature',
     duration: '1–2 Days',
     route: 'Pune → Panchgani → Mahabaleshwar → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.mahabaleshwar,
     short: 'Strawberry farms, colonial viewpoints and cool mountain air.',
     description: 'Mahabaleshwar and Panchgani are Maharashtra’s classic hill retreats. Table Land, Arthur’s Seat, Venna Lake, Mapro Garden and farm-fresh strawberries — customised over one or two days.',
@@ -62,8 +56,6 @@ export const TOURS = [
     category: 'Religious & Spiritual',
     duration: 'One Day',
     route: 'Pune → Shirdi → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.shirdi,
     short: 'A peaceful private Sai Baba darshan trip from Pune.',
     description: 'A comfortable private day trip to Shirdi for Sai Baba darshan. Early pickup, assistance with darshan planning, and a relaxed return — ideal for families and senior citizens.',
@@ -79,8 +71,6 @@ export const TOURS = [
     category: 'Religious & Spiritual',
     duration: 'Half / One Day',
     route: 'Pune → Jejuri → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.jejuri,
     short: 'Khandoba temple darshan with the iconic turmeric-hued climb.',
     description: 'Visit the famous Khandoba temple at Jejuri — the golden, turmeric-covered steps, deepmalas and hilltop views make this a short, soulful trip from Pune.',
@@ -96,8 +86,6 @@ export const TOURS = [
     category: 'Heritage & Forts',
     duration: 'One Day',
     route: 'Pune → Raigad → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.raigad,
     short: 'The capital of Chhatrapati Shivaji Maharaj — history, ropeway and Sahyadri views.',
     description: 'Walk through Maratha history at Raigad — the coronation site of Chhatrapati Shivaji Maharaj. Ropeway option, museum, samadhi and sweeping views.',
@@ -113,8 +101,6 @@ export const TOURS = [
     category: 'Hill Stations & Nature',
     duration: 'One Day',
     route: 'Pune → Mulshi → Tamhini → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.mulshi,
     short: 'Lakes, waterfalls and winding ghat roads — Pune’s favourite monsoon drive.',
     description: 'Mulshi lake and the Tamhini ghat are Pune’s beloved weekend escape — waterfalls in monsoon, calm backwaters in winter. A private drive with photo stops at your pace.',
@@ -130,8 +116,6 @@ export const TOURS = [
     category: 'Religious & Spiritual',
     duration: '1–2 Days',
     route: 'Pune → Nashik → Trimbakeshwar → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.nashik,
     short: 'Jyotirlinga darshan, Godavari ghats and Nashik vineyards.',
     description: 'Combine Trimbakeshwar Jyotirlinga darshan with Nashik’s temples, Godavari ghats, Panchavati and optional vineyard visits — over one or two days.',
@@ -147,8 +131,6 @@ export const TOURS = [
     category: 'Religious & Spiritual',
     duration: 'Half / One Day',
     route: 'Pune → Alandi → Dehu → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.alandi,
     short: 'Sant Dnyaneshwar and Sant Tukaram — a serene wari-town circuit near Pune.',
     description: 'A peaceful half-day circuit to the sant towns of Alandi (Sant Dnyaneshwar Samadhi) and Dehu (Sant Tukaram), on the Indrayani river.',
@@ -163,11 +145,9 @@ export const TOURS = [
     category: 'Religious & Spiritual',
     duration: '1–2 Days',
     route: 'Custom Ashtavinayak circuits from Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.ashtavinayak,
     short: 'Private Ashtavinayak journeys from Pune — see Ganpati Special for fixed packages.',
-    description: 'The eight sacred Ganpati temples of Maharashtra. Choose from our fixed Ganpati Special packages or build a custom multi-day yatra. See the Ganpati Special page for per-vehicle pricing.',
+    description: 'The eight sacred Ganpati temples of Maharashtra. Choose from our fixed Ganpati Special packages or build a custom multi-day yatra. See the Ganpati Special page to request a personalized quotation.',
     highlights: ['Theur, Ranjangaon, Lenyadri, Ozar, Morgaon, Siddhatek, Pali, Mahad'],
     included: ['Maruti Suzuki Ertiga Smart Hybrid', 'Fuel', 'Professional driver', 'Private vehicle', 'Pune pickup/drop within defined service area'],
     excluded: ['Toll charges', 'Parking charges', 'Halting/night-stay charges', 'Food and refreshments', 'Personal expenses', 'Optional charges, where applicable'],
@@ -179,8 +159,6 @@ export const TOURS = [
     category: 'Hill Stations & Nature',
     duration: 'One Day',
     route: 'Pune → Neral → Matheran → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.matheran,
     short: 'Asia’s only automobile-free hill station — red trails and valley views.',
     description: 'Drive to Neral/Dasturi point; Matheran itself is vehicle-free (toy train / horseback / on foot). A fun nature day for families.',
@@ -195,8 +173,6 @@ export const TOURS = [
     category: 'Hill Stations & Nature',
     duration: '1–2 Days',
     route: 'Pune → Bhandardara → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.bhandardara,
     short: 'Arthur Lake, Randha Falls and starry skies.',
     description: 'A serene lakeside retreat with waterfalls, Wilson Dam and fireflies in early monsoon. Ideal for a quiet 1–2 day getaway.',
@@ -211,8 +187,6 @@ export const TOURS = [
     category: 'Heritage & Forts',
     duration: 'Half / One Day',
     route: 'Within Pune city',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.puneHeritage,
     short: 'Shaniwar Wada, Dagdusheth, old peths and riverside ghats.',
     description: 'Discover Pune’s living heritage — Shaniwar Wada, Dagdusheth Halwai Ganpati, Lal Mahal, Parvati Hill, old peths and riverside temples — with a private driver.',
@@ -227,8 +201,6 @@ export const TOURS = [
     category: 'Heritage & Forts',
     duration: 'Half / One Day',
     route: 'Pune → Sinhagad → Khadakwasla → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.sinhagad,
     short: 'The lion fort plus Khadakwasla lake — sunrise treks, pithla-bhakri and valley winds.',
     description: 'Sinhagad is Pune’s beloved fort — Tanaji’s legendary battle, sunrise views and pithla-bhakri at the top — combined with a relaxing stop at Khadakwasla lake on the way back. Short, scenic and family-friendly.',
@@ -243,8 +215,6 @@ export const TOURS = [
     category: 'Heritage & Forts',
     duration: 'One Day',
     route: 'Pune → Pratapgad → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.pratapgad,
     short: 'Shivaji vs Afzal Khan — a storied hill fort near Mahabaleshwar.',
     description: 'Pratapgad’s ramparts and the Bhavani temple tell one of Maratha history’s most famous stories. Often combined with Mahabaleshwar.',
@@ -259,8 +229,6 @@ export const TOURS = [
     category: 'Heritage & Forts',
     duration: 'One Day',
     route: 'Pune → Shivneri (Junnar) → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.shivneri,
     short: 'Birthplace of Chhatrapati Shivaji Maharaj.',
     description: 'Visit Shivneri fort at Junnar — the birthplace of Chhatrapati Shivaji Maharaj — with its seven gates, water cisterns and Buddhist caves nearby.',
@@ -275,8 +243,6 @@ export const TOURS = [
     category: 'Heritage & Forts',
     duration: '2–3 Days',
     route: 'Pune → Aurangabad (Sambhajinagar) → Ajanta/Ellora → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.ajanta,
     short: 'UNESCO rock-cut caves — a multi-day heritage journey.',
     description: 'The magnificent Ajanta and Ellora caves, Bibi ka Maqbara and Daulatabad fort — a multi-day heritage journey by private Ertiga.',
@@ -291,8 +257,6 @@ export const TOURS = [
     category: 'Religious & Spiritual',
     duration: 'One Day',
     route: 'Pune → Bhuleshwar → Jejuri → Pune',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: IMAGES.tours.jejuri,
     short: 'Two sacred hill temples in one day — Bhuleshwar Shiva mandir and Jejuri Khandoba darshan.',
     description: 'Combine the ancient Bhuleshwar Shiva temple with the famous Khandoba temple at Jejuri — turmeric-hued steps, deepmalas and hilltop views — in one comfortable private day trip from Pune.',
@@ -307,8 +271,6 @@ export const TOURS = [
     category: 'Outstation',
     duration: 'One Way',
     route: 'Pune -> Mumbai',
-    price: null,
-    priceLabel: 'Get a Quote',
     image: tourImages.custom,
     short: 'Private one-way Ertiga transfer from Pune to Mumbai.',
     description: 'Travel one way from Pune to Mumbai in a private Mirantar Ertiga with a professional driver. This trip is suited to airport runs, business travel, family drop-offs, and planned one-way journeys. The package covers the vehicle, fuel, and driver; toll and parking are payable separately. Confirm pickup time, drop location, luggage requirements, and final fare with Mirantar before departure.',
@@ -320,9 +282,9 @@ export const TOURS = [
   },
 ];
 
-/* ── Central price + alt resolution (single source of truth) ────────── */
-// Slug → pricingConfig.tours key. Slugs missing here show "Get a Quote".
-const TOUR_PRICE_KEYS = {
+/* ── Central distance + alt resolution (single source of truth) ─────── */
+// Slug → pricingConfig.tours key (included-distance settings).
+const TOUR_DISTANCE_KEYS = {
   'bhimashankar-yatra': 'puneBhimashankar',
   'lonavala-khandala': 'puneLonavala',
   'mahabaleshwar-panchgani': 'puneMahabaleshwar',
@@ -346,7 +308,7 @@ const TOUR_PRICE_KEYS = {
   'half-day-local': 'halfDayLocal',
   'full-day-local': 'fullDayLocal',
   'extended-local': 'extendedLocal',
-  // Tours with pricingConfig entries (null price = Get a Quote)
+  // Tours whose distance settings also live in pricingConfig
   matheran: 'matheran',
   bhandardara: 'bhandardara',
   pratapgad: 'pratapgad',
@@ -370,9 +332,9 @@ const EXTRA_ROUTE_DEFS = [
   { slug: 'pune-solapur', name: 'Pune to Solapur', category: 'Outstation', route: 'Pune -> Solapur -> Pune', duration: 'One Day', image: tourImages.solapur, short: 'Private Ertiga outstation trip from Pune to Solapur.', description: 'A private round trip from Pune to Solapur in a comfortable Ertiga with a professional driver. Suitable for business, family visits, and planned outstation travel. The package includes vehicle, fuel, and driver; toll, parking, and extra distance charges remain separate.', highlights: ['Private vehicle', 'Professional driver', 'Flexible itinerary'], notes: ['Toll and parking are payable separately.'], popular: false },
   { slug: 'pune-kolhapur', name: 'Pune to Kolhapur', category: 'Outstation', route: 'Pune -> Kolhapur -> Pune', duration: 'One Day', image: tourImages.kolhapur, short: 'Private Ertiga outstation trip from Pune to Kolhapur.', description: 'Travel from Pune to Kolhapur and back in a private Mirantar Ertiga with a professional driver. Suitable for temple visits, family travel, and business trips. The package includes vehicle, fuel, and driver; toll, parking, and extra distance charges remain separate.', highlights: ['Private vehicle', 'Professional driver', 'Flexible itinerary'], notes: ['Toll and parking are payable separately.'], popular: false },
   { slug: 'pune-satara', name: 'Pune to Satara', category: 'Outstation', route: 'Pune -> Satara -> Pune', duration: 'One Day', image: tourImages.satara, short: 'Private Ertiga outstation trip from Pune to Satara.', description: 'A comfortable private round trip from Pune to Satara with a professional driver. Suitable for sightseeing, family visits, and short outstation plans. The package includes vehicle, fuel, and driver; toll, parking, and extra distance charges remain separate.', highlights: ['Private vehicle', 'Professional driver', 'Flexible itinerary'], notes: ['Toll and parking are payable separately.'], popular: false },
-  { slug: 'half-day-local', name: 'Half-Day Local', category: 'Local Packages', route: 'Local (60 km)', duration: '6 hours', image: tourImages.puneLocal, short: 'Half-day local package with 60 km included.', description: 'A half-day local package covering up to 60 km in 6 hours, suitable for errands, local meetings, shopping, or short city travel. Extra distance is charged at Rs 15/km and extra hours at Rs 300/hour. Toll and parking are payable separately.', highlights: ['60 km included', '6 hours', 'Private vehicle', 'Professional driver'], notes: ['Extra distance Rs 15/km; extra hours Rs 300/hour.'], popular: false },
-  { slug: 'full-day-local', name: 'Full-Day Local', category: 'Local Packages', route: 'Local (120 km)', duration: '8 hours', image: tourImages.puneLocal, short: 'Full-day local package with 120 km included.', description: 'A full-day local package covering up to 120 km in 8 hours for city travel, meetings, family outings, or multiple stops. Extra distance is charged at Rs 15/km and extra hours at Rs 300/hour. Toll and parking are payable separately.', highlights: ['120 km included', '8 hours', 'Private vehicle', 'Professional driver'], notes: ['Extra distance Rs 15/km; extra hours Rs 300/hour.'], popular: false },
-  { slug: 'extended-local', name: 'Extended Local', category: 'Local Packages', route: 'Local (250 km)', duration: '12 hours', image: tourImages.puneLocal, short: 'Extended local package with 250 km included.', description: 'An extended local package covering up to 250 km in 12 hours for longer city circuits, nearby destinations, or full-day multi-stop travel. Extra distance is charged at Rs 15/km and extra hours at Rs 300/hour. Toll and parking are payable separately.', highlights: ['250 km included', '12 hours', 'Private vehicle', 'Professional driver'], notes: ['Extra distance Rs 15/km; extra hours Rs 300/hour.'], popular: false },
+  { slug: 'half-day-local', name: 'Half-Day Local', category: 'Local Packages', route: 'Local (60 km)', duration: '6 hours', image: tourImages.puneLocal, short: 'Half-day local package with 60 km included.', description: 'A half-day local package covering up to 60 km in 6 hours, suitable for errands, local meetings, shopping, or short city travel. Any additional distance or hours beyond the package, if required, will be quoted separately. Toll and parking are payable separately.', highlights: ['60 km included', '6 hours', 'Private vehicle', 'Professional driver'], notes: ['Additional distance or hours, if required, will be quoted separately.'], popular: false },
+  { slug: 'full-day-local', name: 'Full-Day Local', category: 'Local Packages', route: 'Local (120 km)', duration: '8 hours', image: tourImages.puneLocal, short: 'Full-day local package with 120 km included.', description: 'A full-day local package covering up to 120 km in 8 hours for city travel, meetings, family outings, or multiple stops. Any additional distance or hours beyond the package, if required, will be quoted separately. Toll and parking are payable separately.', highlights: ['120 km included', '8 hours', 'Private vehicle', 'Professional driver'], notes: ['Additional distance or hours, if required, will be quoted separately.'], popular: false },
+  { slug: 'extended-local', name: 'Extended Local', category: 'Local Packages', route: 'Local (250 km)', duration: '12 hours', image: tourImages.puneLocal, short: 'Extended local package with 250 km included.', description: 'An extended local package covering up to 250 km in 12 hours for longer city circuits, nearby destinations, or full-day multi-stop travel. Any additional distance or hours beyond the package, if required, will be quoted separately. Toll and parking are payable separately.', highlights: ['250 km included', '12 hours', 'Private vehicle', 'Professional driver'], notes: ['Additional distance or hours, if required, will be quoted separately.'], popular: false },
 ];
 
 EXTRA_ROUTE_DEFS.forEach((d) => {
@@ -383,8 +345,6 @@ EXTRA_ROUTE_DEFS.forEach((d) => {
       category: d.category || (d.slug.includes('local') ? 'Local Packages' : 'Outstation'),
       duration: d.duration,
       route: d.route,
-      price: null,
-      priceLabel: 'Get a Quote',
       image: d.image || tourImages.custom,
       short: d.short || `${d.name} with Mirantar.`,
       description: d.description || `Private journey: ${d.route} in a comfortable Ertiga with a professional driver.`,
@@ -398,10 +358,8 @@ EXTRA_ROUTE_DEFS.forEach((d) => {
 });
 
 TOURS.forEach((t) => {
-  const p = getTourPricing(TOUR_PRICE_KEYS[t.slug]);
-  t.price = p.price;
+  const p = getTourPricing(TOUR_DISTANCE_KEYS[t.slug]);
   t.includedKm = p.includedKm;
-  t.extraKmRate = p.extraKmRate;
   t.tripType = p.tripType;
   t.oneWay = p.oneWay;
   t.imageAlt = ALT_BY_SRC[t.image] || `${t.name} with Mirantar`;
@@ -423,3 +381,4 @@ export function getTourBySlug(slug) {
 export function getPopularTours() {
   return TOURS.filter((t) => t.popular).slice(0, 8);
 }
+

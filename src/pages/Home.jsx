@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Car, UserCheck, Armchair, Map, MessageCircle, ArrowRight, Check, ShieldCheck, Clock, HeartHandshake, Route as RouteIcon } from 'lucide-react';
 import Hero from '../components/Hero.jsx';
-import FestiveOfferBanner from '../components/FestiveOfferBanner.jsx';
-import FestiveOffersSection from '../components/FestiveOffersSection.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import FeatureCard from '../components/FeatureCard.jsx';
 import TourGrid from '../components/TourGrid.jsx';
@@ -19,15 +17,14 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 
 export default function Home() {
   usePageMeta({
-    title: 'Mirantar | Private Tours & Cab Service from Pune',
+    title: 'MIRANTAR | Moving Forward. Always.',
     description:
-      'Pune private cab and outstation tours from Pune — private Ertiga tours for Ashtavinayak Yatra, Ganpati tour packages, pilgrimage tours and Maharashtra tours from Pune.',
+      'MIRANTAR — Moving Forward. Always. Premium private Ertiga tours and personalized quotations from Pune for Ashtavinayak Yatra, pilgrimage tours, hill stations and custom trips.',
   });
 
   const popular = getPopularTours();
   return (
     <>
-      <FestiveOfferBanner />
       <Hero
         kicker="Pune · Private Ertiga Tours · Up to 6 Passengers"
         title="Explore Maharashtra with Mirantar"
@@ -37,7 +34,7 @@ export default function Home() {
         alt={heroImages.homeAlt}
       >
         <Link to="/tours" className="btn-gold">Explore Tours <ArrowRight size={17} /></Link>
-        <a href={createWhatsAppLink()} target="_blank" rel="noreferrer" className="btn-outline"><MessageCircle size={17} /> Book on WhatsApp</a>
+        <a href={createWhatsAppLink('Hello Mirantar, I would like to enquire about your travel services.')} target="_blank" rel="noreferrer" className="btn-outline"><MessageCircle size={17} /> Enquire on WhatsApp</a>
       </Hero>
 
       {/* Trust strip */}
@@ -46,7 +43,7 @@ export default function Home() {
           <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-gold-600" /> Private vehicle, always</span>
           <span className="inline-flex items-center gap-2"><UserCheck size={16} className="text-gold-600" /> Professional driver</span>
           <span className="inline-flex items-center gap-2"><MessageCircle size={16} className="text-gold-600" /> Direct WhatsApp support</span>
-          <span className="inline-flex items-center gap-2"><Check size={16} className="text-gold-600" /> Transparent per-vehicle pricing</span>
+          <span className="inline-flex items-center gap-2"><Check size={16} className="text-gold-600" /> Transparent quotations</span>
         </div>
       </div>
 
@@ -62,11 +59,9 @@ export default function Home() {
           </div>
         </section>
 
-        <FestiveOffersSection />
-
         {/* Popular tours */}
         <section aria-label="Popular Maharashtra tours">
-          <SectionHeader eyebrow="From Pune" title="Popular Maharashtra Tours" sub="One-day and multi-day private tours. Fixed Ganpati prices are per vehicle; everything else is quoted on WhatsApp." />
+          <SectionHeader eyebrow="From Pune" title="Popular Maharashtra Tours" sub="One-day and multi-day private tours. Contact us for a personalized quotation for your journey." />
           <div className="mt-8"><TourGrid tours={popular} /></div>
           <div className="mt-8 text-center">
             <Link to="/tours" className="btn-navy">View All Tours <ArrowRight size={17} /></Link>

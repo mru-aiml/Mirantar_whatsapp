@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Clock, Route, MessageCircle, ArrowRight, Car } from 'lucide-react';
 import SafeImage from './SafeImage.jsx';
-import { formatPerVehicle, bookingAdvanceShortText, isFestiveOfferEnabled, calculateFestivePrice, getFestiveOfferCode, formatINR, isFestiveEligibleOffer } from '../utils/pricing.js';
 
-export function priceText(tour) {
-  return formatPerVehicle(tour.price) || tour.priceLabel || 'Get a Quote';
+export function priceText() {
+  return 'Custom Quote Available';
 }
 
 export default function TourCard({ tour }) {
@@ -28,21 +27,16 @@ export default function TourCard({ tour }) {
           <span className="inline-flex items-center gap-1.5"><Route size={14} className="text-gold-600" />{tour.route}</span>
         </div>
         <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <Car size={14} className="text-gold-600" /> Maruti Suzuki Ertiga · Up to 6 passengers
+          <Car size={14} className="text-gold-600" /> Maruti Suzuki Ertiga — Up to 6 passengers
         </p>
-        <p className={`text-base font-bold ${tour.price ? 'text-navy' : 'text-gold-600'}`}>{priceText(tour)}</p>
-        {tour.price && isFestiveOfferEnabled() && isFestiveEligibleOffer(tour.price, tour.tripType) ? (
-          <p className="text-xs font-semibold text-gold-600">Festive price {formatINR(calculateFestivePrice(tour.price))} with {getFestiveOfferCode()}</p>
-        ) : null}
-        {tour.price ? (
-          <p className="text-xs font-semibold text-gold-600">{bookingAdvanceShortText()}</p>
-        ) : null}
+        <p className="text-base font-bold text-navy">Custom Quote Available</p>
+        <p className="text-xs font-semibold text-gold-600">Contact us for the latest quotation.</p>
         <div className="mt-auto flex gap-2 pt-1">
           <Link to={`/tours/${tour.slug}`} className="btn-outline-navy flex-1 !px-4 !py-2.5 text-sm">
             View Details <ArrowRight size={15} />
           </Link>
-          <Link to={`/tours/${tour.slug}#book`} className="btn-navy flex-1 !px-4 !py-2.5 text-sm" aria-label={`Book ${tour.name} on WhatsApp`}>
-            <MessageCircle size={15} /> Book
+          <Link to={`/tours/${tour.slug}#book`} className="btn-navy flex-1 !px-4 !py-2.5 text-sm" aria-label={`Enquire about ${tour.name}`}>
+            <MessageCircle size={15} /> Enquire
           </Link>
         </div>
       </div>

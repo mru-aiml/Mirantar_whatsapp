@@ -1,7 +1,8 @@
 /*
  * MIRANTAR TOUR CONTROL PANEL
- * Category lists and shared tour settings. Package prices live in
- * pricingConfig.js; package details live in src/data/ganpatiPackages.js.
+ * Category lists and shared tour settings. Included-distance
+ * settings live in pricingConfig.js; package details live in
+ * src/data/ganpatiPackages.js. No fares are stored in the frontend.
  */
 
 export const tourConfig = {
@@ -16,11 +17,11 @@ export const tourConfig = {
 
   defaultMaxPassengers: 6,
 
-  // Shared fare note shown under package / tour pricing site-wide.
+  // Shared note shown under package / tour details site-wide.
   fareNote:
-    'Package fare covers vehicle, fuel and professional driver. Toll, parking and halting charges, wherever applicable, are payable separately by the passenger.',
+    'Quotations cover vehicle, fuel and professional driver. Toll, parking and halting charges, wherever applicable, are payable separately by the passenger.',
 
-  // Shown wherever distance-based pricing is explained.
+  // Shown wherever distance-based travel is explained.
   distanceNote:
-    'The included distance is measured on the vehicle’s total journey starting from its base location in Pune. Additional distance beyond the included limit is charged per kilometre as shown on each package.',
+    'The included distance is measured on the vehicle’s total journey starting from its base location in Pune. Additional distance beyond the included limit, if required, will be quoted separately.',
 };

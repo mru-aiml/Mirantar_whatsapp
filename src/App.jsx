@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -9,7 +9,6 @@ import GanpatiSpecial from './pages/GanpatiSpecial.jsx';
 import GanpatiDetail from './pages/GanpatiDetail.jsx';
 import TourDetails from './pages/TourDetails.jsx';
 import Vehicle from './pages/Vehicle.jsx';
-import Pricing from './pages/Pricing.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import CustomTrip from './pages/CustomTrip.jsx';
@@ -51,7 +50,7 @@ export default function App() {
           <Route path="/ganpati-special" element={<GanpatiSpecial />} />
           <Route path="/ganpati-special/:slug" element={<GanpatiDetail />} />
           <Route path="/vehicle" element={<Vehicle />} />
-          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/pricing" element={<Navigate to="/tours" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/custom-trip" element={<CustomTrip />} />

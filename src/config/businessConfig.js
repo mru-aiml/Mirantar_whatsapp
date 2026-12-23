@@ -18,7 +18,6 @@ export const businessConfig = {
   city: 'Pune, Maharashtra',
   website: 'www.mirantar.com',
 
-  // TODO: replace with the real Mirantar number (digits only, with country code).
   phone: '+91 99753 42803',
   whatsapp: '+91 99753 42803',
 

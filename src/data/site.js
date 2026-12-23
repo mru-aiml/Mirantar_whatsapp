@@ -12,7 +12,6 @@ export const SITE = {
   phoneDisplay: businessConfig.phone,
   phoneIntl: businessConfig.phone,
   whatsappNumber: businessConfig.whatsapp,
-  whatsappUrl: `https://wa.me/${businessConfig.whatsapp}`,
   website: businessConfig.website,
   city: businessConfig.city,
   vehicle: `${businessConfig.vehicle.name} (Petrol + Electric)`,
@@ -25,7 +24,6 @@ export const WHATSAPP_NUMBER = SITE.whatsappNumber;
 export const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/tours', label: 'Tours' },
-  { to: '/pricing', label: 'Pricing' },
   { to: '/ganpati-special', label: 'Ganpati Special' },
   { to: '/vehicle', label: 'Our Vehicle' },
   { to: '/about', label: 'About' },

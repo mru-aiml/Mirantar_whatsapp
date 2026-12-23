@@ -1,49 +1,19 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { bookingAdvanceExplanation, isFestiveOfferEnabled, getFestiveOfferCode, getFestiveDiscountAmount, getFestiveMinRegularFare, getFestiveMaxConfirmedBookings, formatINR } from '../utils/pricing.js';
-
-export function getAdvanceFAQ() {
-  return {
-    q: 'Is a booking advance required?',
-    a: `Yes. ${bookingAdvanceExplanation()}`,
-  };
-}
 
 export const FAQS = [
-  getAdvanceFAQ(),
-  { q: 'What is included in the package price?', a: 'Vehicle, fuel and professional driver are included.' },
+  { q: 'How are fares calculated?', a: 'Every journey is different. Our travel quotations are based on your destination, travel date, pickup location, itinerary and specific requirements. Contact Mirantar to receive the latest fare for your journey.' },
+  { q: 'What is included in the package?', a: 'Vehicle, fuel and professional driver are included.' },
   { q: 'Is toll included?', a: 'Toll charges are payable separately wherever applicable.' },
   { q: 'Are parking charges included?', a: 'Parking charges are payable separately wherever applicable.' },
   { q: 'Are halting/night-stay charges included?', a: 'Halting or night-stay charges are payable separately wherever applicable.' },
   { q: 'How many passengers can travel?', a: 'The Ertiga is suitable for up to 6 passengers.' },
   {
     q: 'How does the distance limit work?',
-    a: 'Each fixed package includes a defined travel distance. If the total vehicle journey exceeds that limit, the additional distance is charged per kilometre.',
+    a: 'Each package includes a defined travel distance. If the total vehicle journey exceeds that limit, any additional distance will be quoted separately by Mirantar.',
   },
-  { q: 'How do I book?', a: 'Send us your trip details on WhatsApp. Mirantar will manually confirm availability and the final fare.' },
-  { q: 'Can I plan a custom trip?', a: 'Yes. Use the Custom Trip form to request a quotation.' },
-  {
-    q: 'What is the Mirantar Festive Offer?',
-    a: isFestiveOfferEnabled()
-      ? `Eligible outstation packages receive ${formatINR(getFestiveDiscountAmount())} off using code ${getFestiveOfferCode()}. This includes outstation round-trips and one-way outstation transfers. Local packages and airport transfers are not eligible. Limited to the first ${getFestiveMaxConfirmedBookings()} confirmed bookings across the campaign.`
-      : 'The festive offer is currently disabled.',
-  },
-  {
-    q: 'Is the festive discount the same as the booking advance?',
-    a: 'No. The festive discount reduces the package fare. The Rs.500 booking advance is a separate amount required to reserve the vehicle and is adjusted against the final trip fare.',
-  },
-  {
-    q: 'Who is eligible for the festive offer?',
-    a: `Eligible outstation packages — both round-trips and one-way transfers — with a regular package fare strictly greater than ₹3,500. A fare of exactly ₹3,500 is not eligible. Local packages (including Pune Heritage/local sightseeing), airport transfers and custom quotes are excluded. Mirantar confirms availability and eligibility on WhatsApp.`,
-  },
-  {
-    q: 'How do I claim the festive offer?',
-    a: `Enter offer code ${getFestiveOfferCode()} in the booking form or use a festive offer booking button. Submitting the form sends a request only; the booking is confirmed after Mirantar confirms availability and receives the required advance.`,
-  },
-  {
-    q: 'Is the first-10-bookings limit guaranteed by the website?',
-    a: `The limit of ${getFestiveMaxConfirmedBookings()} confirmed bookings is a campaign rule. Because bookings are confirmed by Mirantar manually on WhatsApp, the website cannot automatically enforce this cap. Mirantar tracks confirmed bookings and will disable the offer once ${getFestiveMaxConfirmedBookings()} are confirmed. Always confirm availability with Mirantar before booking.`,
-  },
+  { q: 'How do I book?', a: 'Send us your trip details through the enquiry form or on WhatsApp. Mirantar will manually confirm availability and share a personalized quotation. Submitting an enquiry does not confirm a booking.' },
+  { q: 'Can I plan a custom trip?', a: 'Yes. Use the Custom Trip form to request a personalized quotation.' },
 ];
 
 export default function FAQ({ items = FAQS }) {

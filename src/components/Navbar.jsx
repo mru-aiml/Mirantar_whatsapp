@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, MessageCircle, Phone } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/site.js';
 import { businessConfig } from '../config/businessConfig.js';
-import { createWhatsAppLink, getCallLink, getPhoneDisplay } from '../utils/whatsapp.js';
+import { createWhatsAppLink, getCallLink } from '../utils/whatsapp.js';
+import { PhoneIcon, WhatsAppIcon } from './BrandIcons.jsx';
+
+const ENQUIRY_MESSAGE = 'Hello Mirantar, I would like to enquire about your travel services.';
 
 function Logo({ compact = false }) {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label="Mirantar home">
       <img
         src={businessConfig.logoPath}
-        alt="Mirantar logo"
+        alt="MIRANTAR logo"
         className={`${compact ? 'h-9 w-9' : 'h-10 w-10 sm:h-11 sm:w-11'} rounded-full object-cover bg-white`}
         onError={(e) => {
           e.currentTarget.style.display = 'none';
@@ -25,6 +28,32 @@ function Logo({ compact = false }) {
         </span>
       </span>
     </Link>
+  );
+}
+
+function ContactIcons({ className = '' }) {
+  const whatsappLink = createWhatsAppLink(ENQUIRY_MESSAGE);
+  return (
+    <div className={`flex items-center gap-2 ${className}`}>
+      <a
+        href={getCallLink()}
+        title="Call Mirantar"
+        aria-label="Call Mirantar"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-gold-200 transition hover:bg-gold hover:text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      >
+        <PhoneIcon size={16} />
+      </a>
+      <a
+        href={whatsappLink}
+        target="_blank"
+        rel="noreferrer"
+        title="Chat with Mirantar on WhatsApp"
+        aria-label="Chat with Mirantar on WhatsApp"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-soft transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+      >
+        <WhatsAppIcon size={18} />
+      </a>
+    </div>
   );
 }
 
@@ -52,7 +81,7 @@ export default function Navbar() {
     };
   }, [open ]);
 
-  const bookLink = createWhatsAppLink();
+  const bookLink = createWhatsAppLink(ENQUIRY_MESSAGE);
 
   return (
     <>
@@ -61,7 +90,7 @@ export default function Navbar() {
           scrolled ? 'bg-navy-950/95 shadow-card backdrop-blur py-2' : 'bg-gradient-to-b from-navy-950/90 to-navy-950/40 py-3 sm:py-4'
         }`}
       >
-        <nav className="container-x flex items-center justify-between gap-4" aria-label="Primary">
+        <nav className="container-x flex items-center justify-between gap-3 sm:gap-4" aria-label="Primary">
           <Logo compact={scrolled} />
           <div className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((l) => (
@@ -81,22 +110,18 @@ export default function Navbar() {
             <NavLink to="/reviews" className={({ isActive }) => `rounded-full px-3 py-2 text-xs font-semibold transition-colors ${isActive ? 'bg-white/15 text-gold-200' : 'text-white/60 hover:bg-white/10 hover:text-white'}`}>Reviews</NavLink>
             <NavLink to="/join-us" className={({ isActive }) => `rounded-full px-3 py-2 text-xs font-semibold transition-colors ${isActive ? 'bg-white/15 text-gold-200' : 'text-white/60 hover:bg-white/10 hover:text-white'}`}>Join Us</NavLink>
           </div>
-          <div className="hidden lg:flex items-center gap-3">
-            <a href={getCallLink()} className="btn-outline !px-5 !py-2.5 text-sm">
-              <Phone size={16} /> {getPhoneDisplay()}
-            </a>
-            <a href={bookLink} target="_blank" rel="noreferrer" className="btn-gold !py-2.5">
-              <MessageCircle size={16} /> Book on WhatsApp
-            </a>
+          <ContactIcons className="hidden lg:flex" />
+          <div className="flex lg:hidden items-center gap-2">
+            <ContactIcons />
+            <button
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white"
+              onClick={() => setOpen(!open)}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
           </div>
-          <button
-            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
         </nav>
       </header>
 
@@ -104,7 +129,7 @@ export default function Navbar() {
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div className="absolute inset-0 bg-navy-950/60" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-navy-900 p-6 pt-20 text-white shadow-card">
+          <div className="absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-navy-900 p-6 pt-24 text-white shadow-card">
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((l) => (
                 <NavLink
@@ -141,11 +166,11 @@ export default function Navbar() {
               </NavLink>
             </div>
             <div className="mt-auto flex flex-col gap-3 pt-6">
-              <a href={bookLink} target="_blank" rel="noreferrer" className="btn-gold w-full">
-                <MessageCircle size={18} /> Book on WhatsApp
+              <a href={bookLink} target="_blank" rel="noreferrer" title="Chat with Mirantar on WhatsApp" aria-label="Chat with Mirantar on WhatsApp" className="btn-gold w-full">
+                <WhatsAppIcon size={18} /> Chat on WhatsApp
               </a>
-              <a href={getCallLink()} className="btn-outline w-full">
-                <Phone size={18} /> Call {getPhoneDisplay()}
+              <a href={getCallLink()} title="Call Mirantar" aria-label="Call Mirantar" className="btn-outline w-full">
+                <PhoneIcon size={16} /> Call Mirantar
               </a>
               <p className="text-center text-[11px] uppercase tracking-[0.25em] text-white/50">{businessConfig.tagline}</p>
             </div>

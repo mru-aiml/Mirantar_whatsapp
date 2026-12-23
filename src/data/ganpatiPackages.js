@@ -4,9 +4,9 @@ import { validatePackages } from '../utils/pricing.js';
 /*
  * CENTRAL GANPATI / ASHTAVINAYAK PACKAGE DATA
  * ────────────────────────────────────────────
- * Single source of truth for fixed packages. Prices, included km and
- * extra-km rates are NOT stored here — they resolve from
- * src/config/pricingConfig.js via `regularPriceKey` (see utils/pricing.js).
+ * Single source of truth for fixed packages. Included km is NOT
+ * stored here — it resolves from src/config/pricingConfig.js via
+ * `pricingKey` (see utils/pricing.js). No fares are stored here.
  *
  * To add a photo later, drop the real temple photo into
  * public/images/ashtavinayak/ and update src/data/images.js only.
@@ -23,7 +23,7 @@ export const ganpatiPackages = [
     category: GANPATI_CATEGORY,
     duration: 'One Day',
     maxPassengers: 6,
-    regularPriceKey: 'puneGanpatiCircuit',
+    pricingKey: 'puneGanpatiCircuit',
     route: ['Pune', 'Theur', 'Ranjangaon', 'Pune'],
     description:
       'The two Ashtavinayak temples closest to Pune — Chintamani at Theur and Mahaganapati at Ranjangaon — in one relaxed private day yatra from Pune with a professional driver.',
@@ -44,7 +44,7 @@ export const ganpatiPackages = [
     category: GANPATI_CATEGORY,
     duration: 'One Day',
     maxPassengers: 6,
-    regularPriceKey: 'vighnahartaYatra',
+    pricingKey: 'vighnahartaYatra',
     route: ['Pune', 'Lenyadri', 'Ozar', 'Pune'],
     description:
       'Girijatmaj at Lenyadri and Vighneshwar at Ozar. Lenyadri involves a significant climb and requires comfortable footwear and water.',
@@ -67,7 +67,7 @@ export const ganpatiPackages = [
     category: GANPATI_CATEGORY,
     duration: 'One Day',
     maxPassengers: 6,
-    regularPriceKey: 'moryaDarshan',
+    pricingKey: 'moryaDarshan',
     route: ['Pune', 'Morgaon', 'Siddhatek', 'Pune'],
     description:
       'Mayureshwar at Morgaon — the first (adya) of the Ashtavinayak temples — combined with Siddhivinayak at Siddhatek on the Bhima river.',
@@ -88,7 +88,7 @@ export const ganpatiPackages = [
     category: GANPATI_CATEGORY,
     duration: 'One Day',
     maxPassengers: 6,
-    regularPriceKey: 'konkanGanpatiYatra',
+    pricingKey: 'konkanGanpatiYatra',
     route: ['Pune', 'Pali', 'Mahad', 'Pune'],
     description:
       'Ballaleshwar at Pali and Varadvinayak at Mahad — the Konkan-side Ashtavinayak temples, reached via a scenic ghat descent from Pune.',
@@ -109,7 +109,7 @@ export const ganpatiPackages = [
     category: GANPATI_CATEGORY,
     duration: 'One Day (long day)',
     maxPassengers: 6,
-    regularPriceKey: 'mahaAshtavinayakDayYatra',
+    pricingKey: 'mahaAshtavinayakDayYatra',
     route: ['Pune', 'Theur', 'Ranjangaon', 'Morgaon', 'Siddhatek', 'Pune'],
     tag: 'Long-day private pilgrimage tour',
     description:

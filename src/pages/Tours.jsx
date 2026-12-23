@@ -23,7 +23,7 @@ export default function Tours() {
         <div className="container-x relative">
           <p className="eyebrow !text-gold-200">Tours from Pune</p>
           <h1 className="mt-2 font-display text-4xl sm:text-5xl font-semibold">Maharashtra Tours</h1>
-          <p className="mt-3 max-w-2xl text-white/75">Private one-day and multi-day tours in a comfortable Ertiga with a professional driver. Prices without a fixed fare show “Get a Quote” — message us on WhatsApp for a per-vehicle quotation.</p>
+          <p className="mt-3 max-w-2xl text-white/75">Private one-day and multi-day tours in a comfortable Ertiga with a professional driver. Contact us for a personalized quotation for your journey.</p>
         </div>
       </section>
 
@@ -54,7 +54,7 @@ export default function Tours() {
             <div className="flex flex-1 flex-col justify-center gap-3 p-6 sm:p-8">
               <p className="eyebrow">Custom Trips</p>
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-navy">Your destination. Your itinerary.</h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">Offbeat village, wedding in another city, multi-day Konkan loop — tell us the plan and we&apos;ll quote a per-vehicle fare.</p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">Offbeat village, wedding in another city, multi-day Konkan loop — tell us the plan and we&apos;ll share a personalized quotation.</p>
               <div className="mt-2 flex flex-col sm:flex-row gap-3">
                 <Link to="/custom-trip" className="btn-gold"><Map size={17} /> Plan a Custom Trip</Link>
                 <Link to="/ganpati-special" className="btn-outline-navy">Ganpati Special 2026</Link>

@@ -54,12 +54,12 @@ export default function CustomTrip() {
         <div className="container-x relative">
           <p className="eyebrow !text-gold-200">Custom Trip / Get a Quote</p>
           <h1 className="mt-2 font-display text-4xl sm:text-5xl font-semibold">Plan Your Own Journey</h1>
-          <p className="mt-3 max-w-2xl text-white/75">Your destination. Your itinerary. Tell us the plan — we&apos;ll reply on WhatsApp with a per-vehicle quotation and availability.</p>
+          <p className="mt-3 max-w-2xl text-white/75">Your destination. Your itinerary. Tell us the plan — we&apos;ll reply on WhatsApp with a personalized quotation and availability.</p>
         </div>
       </section>
       <div className="container-x max-w-3xl py-12">
         <form onSubmit={onSubmit} noValidate className="card p-6 sm:p-8 reveal" aria-label="Custom trip quote form">
-          <SectionHeader align="left" eyebrow="Price: Get a Quote" title="Request a custom quote" />
+          <SectionHeader align="left" eyebrow="Personalized Quotation" title="Request a custom quote" />
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div><label className="label" htmlFor="q-name">Name *</label><input id="q-name" className={cls('name')} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="Full name" autoComplete="name" />{err('name')}</div>
             <div><label className="label" htmlFor="q-phone">Phone *</label><input id="q-phone" className={cls('phone')} value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="10-digit mobile" inputMode="tel" autoComplete="tel" />{err('phone')}</div>
@@ -73,8 +73,8 @@ export default function CustomTrip() {
               </select>{err('duration')}</div>
             <div className="sm:col-span-2"><label className="label" htmlFor="q-req">Additional Requirements <span className="font-normal text-slate-400">(optional)</span></label><textarea id="q-req" className="input min-h-[110px]" value={form.requirements} onChange={(e) => set('requirements', e.target.value)} placeholder="Senior citizens, temple order, night halt, extra stops…" /></div>
           </div>
-          <div className="mt-4 rounded-xl border border-gold/40 bg-gold-50 p-4 text-sm"><span className="font-semibold text-navy">Price: </span><span className="font-bold text-navy">Get a Quote</span><span className="block text-xs text-slate-500 mt-1">Toll, parking and halting charges, wherever applicable, are payable separately by the passenger.</span></div>
-          <button type="submit" className="btn-gold mt-5 w-full !py-3.5"><MessageCircle size={19} /> Get Custom Quote on WhatsApp</button>
+          <div className="mt-4 rounded-xl border border-gold/40 bg-gold-50 p-4 text-sm leading-relaxed text-slate-600"><span className="font-semibold text-navy">Personalized quotation:</span> submit your travel requirements and our team will contact you to confirm availability and pricing.<span className="block text-xs text-slate-500 mt-1">Toll, parking and halting charges, wherever applicable, are payable separately by the passenger.</span></div>
+          <button type="submit" className="btn-gold mt-5 w-full !py-3.5"><MessageCircle size={19} /> Get Your Custom Quote</button>
           <p className="mt-3 text-center text-xs text-slate-500">This opens WhatsApp with a pre-filled <strong>enquiry</strong> — confirmed manually by Mirantar.</p>
         </form>
       </div>

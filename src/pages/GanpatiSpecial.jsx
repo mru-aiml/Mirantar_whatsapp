@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { BadgePercent, Check, X, MessageCircle } from 'lucide-react';
+import { Check, X, MessageCircle } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader.jsx';
 import PackageCard from '../components/PackageCard.jsx';
 import FAQ from '../components/FAQ.jsx';
 import WhatsAppCTA from '../components/WhatsAppCTA.jsx';
 import BookingSteps from '../components/BookingSteps.jsx';
-import BookingAdvanceBox from '../components/BookingAdvanceBox.jsx';
 import SafeImage from '../components/SafeImage.jsx';
 import { GANPATI_PACKAGES, GANPATI_INCLUDED, GANPATI_EXCLUDED } from '../data/ganpati.js';
 import { FARE_NOTE } from '../data/site.js';
@@ -18,10 +17,10 @@ export default function GanpatiSpecial() {
   usePageMeta({
     title: 'Ashtavinayak Yatra from Pune | Mirantar',
     description:
-      'Private Ashtavinayak Yatra packages from Pune in a comfortable Ertiga with professional driver. Transparent per-vehicle pricing.',
+      'Private Ashtavinayak Yatra packages from Pune in a comfortable Ertiga with professional driver. Personalized quotations on enquiry.',
     ogTitle: 'Ashtavinayak Yatra from Pune | Mirantar',
     ogDescription:
-      'Private Ashtavinayak Yatra packages from Pune in a comfortable Ertiga with professional driver. Transparent per-vehicle pricing.',
+      'Private Ashtavinayak Yatra packages from Pune in a comfortable Ertiga with professional driver. Personalized quotations on enquiry.',
   });
 
   return (
@@ -33,7 +32,7 @@ export default function GanpatiSpecial() {
           <p className="eyebrow !text-gold-200 justify-center">Ganpati Special 2026 · Private Ashtavinayak Yatras</p>
           <h1 className="mt-3 font-display text-4xl sm:text-6xl font-semibold leading-tight">Begin Your Ashtavinayak Yatra</h1>
           <p className="mt-3 text-base sm:text-lg text-white/85">Private Ashtavinayak journeys from Pune with Mirantar.</p>
-          <p className="mt-3 text-xs text-white/60">Prices are per vehicle, for up to 6 passengers.</p>
+          <p className="mt-3 text-xs text-white/60">Personalized quotations for up to 6 passengers.</p>
           <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
             <a href="#packages" className="btn-gold">View Packages</a>
             <a href={createWhatsAppLink()} target="_blank" rel="noreferrer" className="btn-outline"><MessageCircle size={17} /> Ask on WhatsApp</a>
@@ -43,7 +42,7 @@ export default function GanpatiSpecial() {
 
       <div className="container-x py-12 sm:py-16 flex flex-col gap-14">
         <section id="packages" aria-label="Ashtavinayak packages" className="scroll-mt-28">
-          <SectionHeader eyebrow="Fixed per-vehicle pricing" title="Ashtavinayak Packages" sub="All fares are per vehicle (up to 6 passengers) — not per person. Toll, parking and halting are payable separately." />
+          <SectionHeader eyebrow="Personalized quotations" title="Ashtavinayak Packages" sub="Custom quotations for up to 6 passengers. Toll, parking and halting are payable separately." />
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {GANPATI_PACKAGES.map((p) => <PackageCard key={p.slug} pkg={p} />)}
           </div>
@@ -71,8 +70,6 @@ export default function GanpatiSpecial() {
           <p>{FARE_NOTE}</p>
           <p className="mt-2 text-xs text-slate-600">{tourConfig.distanceNote}</p>
         </div>
-
-        <div className="mx-auto w-full max-w-3xl"><BookingAdvanceBox /></div>
 
         <BookingSteps />
 

@@ -1,10 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { MapPin, Users, Check, X, ArrowLeft, Clock, Route } from 'lucide-react';
 import BookingForm from '../components/BookingForm.jsx';
-import BookingAdvanceBox from '../components/BookingAdvanceBox.jsx';
 import SafeImage from '../components/SafeImage.jsx';
 import { getGanpatiPackageBySlug, GANPATI_INCLUDED, GANPATI_EXCLUDED } from '../data/ganpatiPackages.js';
-import { getPackagePricing, formatINR, distancePolicyText, getBookingAdvance } from '../utils/pricing.js';
+import { getPackagePricing, distancePolicyText } from '../utils/pricing.js';
 import { tourConfig } from '../config/tourConfig.js';
 import { businessConfig } from '../config/businessConfig.js';
 import NotFound from './NotFound.jsx';
@@ -14,13 +13,10 @@ export default function GanpatiDetail() {
   const pkg = getGanpatiPackageBySlug(slug);
   if (!pkg) return <NotFound />;
 
-  const pricing = getPackagePricing(pkg.regularPriceKey);
-  const displayPrice = pricing.regularPrice;
+  const pricing = getPackagePricing(pkg.pricingKey);
   const tourName = `${pkg.name} (${pkg.temples.join(' + ')})`;
   const formPkg = {
-    regularPrice: pricing.regularPrice,
     includedKm: pricing.includedKm,
-    extraKmRate: pricing.extraKmRate,
   };
 
   return (
@@ -44,19 +40,17 @@ export default function GanpatiDetail() {
       <div className="container-x grid gap-8 py-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="flex flex-col gap-6">
           <div className="card p-6 sm:p-8 reveal">
-            <h2 className="font-display text-2xl font-semibold text-navy">Per-Vehicle Pricing</h2>
+            <h2 className="font-display text-2xl font-semibold text-navy">Request Your Custom Travel Quote</h2>
             <div className="mt-4 space-y-2 rounded-2xl bg-cream p-5 text-sm sm:text-base">
-              <div className="flex justify-between font-bold text-navy"><span>Price</span><span>{formatINR(displayPrice)} / vehicle</span></div>
+              <p className="font-bold text-navy">Custom Quote Available</p>
+              <p className="text-sm text-slate-600">Every journey is different. Our travel quotations are based on your destination, travel date, pickup location, itinerary and specific requirements. Contact Mirantar to receive the latest fare for your journey.</p>
               <div className="flex justify-between border-t border-slate-200 pt-2 font-semibold text-navy">
                 <span className="inline-flex items-center gap-1.5"><Route size={15} className="text-gold-600" /> Distance Included</span>
                 <span>Up to {pricing.includedKm} km</span>
               </div>
-              <div className="flex justify-between text-slate-600"><span>Additional Distance</span><span className="font-semibold">{formatINR(pricing.extraKmRate)}/km</span></div>
-              <div className="flex justify-between font-semibold text-navy"><span>Booking Advance</span><span>{formatINR(getBookingAdvance())}</span></div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">Booking advance is adjusted against the final trip fare — it is not an additional charge.</p>
             <p className="mt-3 text-xs leading-relaxed text-slate-500">
-              {distancePolicyText(pricing.includedKm, pricing.extraKmRate)} Additional distance beyond the included limit is charged separately.
+              {distancePolicyText(pricing.includedKm)}
               Measured on the vehicle&apos;s total journey from its base in {businessConfig.baseLocation.city}.
             </p>
             <p className="mt-2">{pkg.description}</p>
@@ -84,7 +78,6 @@ export default function GanpatiDetail() {
               </ul>
             </div>
           </div>
-          <BookingAdvanceBox />
           <p className="rounded-2xl border border-gold/40 bg-gold-50 p-4 text-sm leading-relaxed text-navy">{tourConfig.fareNote}</p>
         </div>
         <div className="lg:sticky lg:top-24 h-fit"><BookingForm presetTour={tourName} ganpatiPkg={formPkg} /></div>

@@ -1,20 +1,17 @@
-import { Map, MessageCircle, Wallet, BadgeCheck, Receipt } from 'lucide-react';
+import { Map, MessageCircle, FileText, BadgeCheck, Car } from 'lucide-react';
 import SectionHeader from './SectionHeader.jsx';
-import { getBookingAdvance, formatINR } from '../utils/pricing.js';
 
 /*
- * "How Booking Works" — 5-step booking flow.
- * The advance amount always comes from pricingConfig.booking.
- * Never implies that contacting on WhatsApp auto-confirms a booking.
+ * "How Booking Works" - enquiry flow.
+ * Submitting an enquiry never auto-confirms a booking.
  */
 export default function BookingSteps() {
-  const advance = formatINR(getBookingAdvance());
   const steps = [
     { icon: Map, title: 'Choose your trip', text: 'Select a tour or request a custom itinerary.' },
-    { icon: MessageCircle, title: 'Confirm availability', text: 'Contact Mirantar on WhatsApp and share your travel details.' },
-    { icon: Wallet, title: `Pay ${advance} booking advance`, text: `A ${advance} advance is required to reserve the Ertiga for your selected date.` },
-    { icon: BadgeCheck, title: 'Trip confirmed', text: 'Mirantar confirms your booking after payment verification.' },
-    { icon: Receipt, title: 'Pay remaining fare', text: 'The booking advance is adjusted against your final trip fare.' },
+    { icon: MessageCircle, title: 'Send an enquiry', text: 'Share your travel details through the form or on WhatsApp.' },
+    { icon: FileText, title: 'Receive a quotation', text: 'Mirantar shares a personalized quotation for your journey.' },
+    { icon: BadgeCheck, title: 'Confirm with Mirantar', text: 'Mirantar confirms availability and your final travel plan.' },
+    { icon: Car, title: 'Enjoy your journey', text: 'Travel in a private Ertiga with a professional driver.' },
   ];
 
   return (

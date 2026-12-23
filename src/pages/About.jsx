@@ -22,7 +22,7 @@ export default function About() {
             <div className="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-slate-600">
               <p><strong className="text-navy">Mirantar is a Pune-based private travel service focused on comfortable, reliable and personalized journeys across Maharashtra.</strong></p>
               <p>We run one-day and multi-day private tours from Pune and surrounding areas in our Maruti Suzuki Ertiga Smart Hybrid — with a professional driver, for up to 6 passengers. Temples, hill stations, forts, weekend escapes and fully custom itineraries.</p>
-              <p><strong className="text-navy">Our goal is simple: make every journey comfortable, transparent and dependable.</strong> Per-vehicle fares, honest inclusions, and WhatsApp booking confirmed personally by Mirantar — no apps, no queues, no surprises.</p>
+              <p><strong className="text-navy">Our goal is simple: make every journey comfortable, transparent and dependable.</strong> Personalized quotations, honest inclusions, and WhatsApp booking confirmed personally by Mirantar — no apps, no queues, no surprises.</p>
             </div>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <Link to="/tours" className="btn-navy">Explore Tours <ArrowRight size={17} /></Link>
@@ -36,7 +36,7 @@ export default function About() {
         <section className="grid gap-5 sm:grid-cols-3">
           {[
             { t: 'Private, always', d: 'Your group alone in the Ertiga — every single trip.' },
-            { t: 'Transparent fares', d: 'Per-vehicle pricing. Toll, parking and halting shown separately, never hidden.' },
+            { t: 'Transparent quotations', d: 'Personalized quotation shared upfront on WhatsApp. Toll, parking and halting shown separately, never hidden.' },
             { t: 'Human booking', d: 'WhatsApp enquiries confirmed manually by Mirantar — real answers, fast.' },
           ].map((c) => (
             <div key={c.t} className="card p-6 reveal">

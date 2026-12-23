@@ -42,7 +42,7 @@ export const heroImages = {
 };
 
 export const vehicleImages = {
-  ertiga: '/images/vehicle/ertiga.avif',
+  ertiga: '/images/vehicle/ertiga.jpeg',
   ertigaAlt: 'Mirantar Maruti Suzuki Ertiga Smart Hybrid',
 };
 
